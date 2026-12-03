@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Colores propios de la aplicacion -->
+    <Color x:Key="AgroBosque">#163C2E</Color>
+    <Color x:Key="AgroVerde">#287553</Color>
+    <Color x:Key="AgroVerdeClaro">#E8F1E8</Color>
+    <Color x:Key="AgroVerdeSuave">#78A85D</Color>
+    <Color x:Key="AgroDorado">#E7B94D</Color>
+    <Color x:Key="AgroFondo">#F4F6F0</Color>
+    <Color x:Key="AgroSuperficie">#FFFFFF</Color>
+    <Color x:Key="AgroTexto">#192E26</Color>
+    <Color x:Key="AgroTextoSecundario">#65766C</Color>
+    <Color x:Key="AgroBorde">#DAE4DC</Color>
+    <Color x:Key="AgroError">#B94343</Color>
+    <Color x:Key="AgroAdvertencia">#B18428</Color>
+
+    <!-- TITULOS -->
+
+    <Style x:Key="TituloPagina" TargetType="Label">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor"
+                Value="{StaticResource AgroTexto}" />
+    </Style>
+
+    <Style x:Key="TituloSeccion" TargetType="Label">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor"
+                Value="{StaticResource AgroTexto}" />
+    </Style>
+
+    <Style x:Key="TituloTarjeta" TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor"
+                Value="{StaticResource AgroTexto}" />
+    </Style>
+
+    <Style x:Key="TextoSecundario" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor"
+                Value="{StaticResource AgroTextoSecundario}" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="EtiquetaCampo" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor"
+                Value="{StaticResource AgroTexto}" />
+    </Style>
+
+    <!-- BOTONES -->
+
+    <Style x:Key="BotonPrincipal" TargetType="Button">
+
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource AgroVerde}" />
+
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="MinimumHeightRequest" Value="54" />
+        <Setter Property="Padding" Value="18,12" />
+
+    </Style>
+
+    <Style x:Key="BotonSecundario" TargetType="Button">
+
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource AgroVerdeClaro}" />
+
+        <Setter Property="TextColor"
+                Value="{StaticResource AgroBosque}" />
+
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="MinimumHeightRequest" Value="50" />
+
+    </Style>
+
+    <Style x:Key="BotonEliminar" TargetType="Button">
+
+        <Setter Property="BackgroundColor" Value="#FCECEC" />
+
+        <Setter Property="TextColor"
+                Value="{StaticResource AgroError}" />
+
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+
+    </Style>
+
+    <!-- TARJETAS -->
+
+    <Style x:Key="Tarjeta" TargetType="Border">
+
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource AgroSuperficie}" />
+
+        <Setter Property="Stroke"
+                Value="{StaticResource AgroBorde}" />
+
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="16" />
+
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="18" />
+            </Setter.Value>
+        </Setter>
+
+    </Style>
+
+    <!-- CONTENEDORES DE CAPTURA -->
+
+    <Style x:Key="ContenedorCampo" TargetType="Border">
+
+        <Setter Property="BackgroundColor" Value="White" />
+
+        <Setter Property="Stroke"
+                Value="{StaticResource AgroBorde}" />
+
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="12,4" />
+
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="12" />
+            </Setter.Value>
+        </Setter>
+
+    </Style>
+
+    <Style x:Key="CampoTexto" TargetType="Entry">
+
+        <Setter Property="BackgroundColor"
+                Value="Transparent" />
+
+        <Setter Property="TextColor"
+                Value="{StaticResource AgroTexto}" />
+
+        <Setter Property="PlaceholderColor"
+                Value="{StaticResource AgroTextoSecundario}" />
+
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+
+    </Style>
+
+</ResourceDictionary>

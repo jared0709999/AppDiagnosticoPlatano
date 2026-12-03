@@ -1,0 +1,62 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgroDiagnosticoPlatano.ViewModels"
+             xmlns:model="clr-namespace:AgroDiagnosticoPlatano.Models"
+             x:Class="AgroDiagnosticoPlatano.Views.EnfermedadesPage"
+             x:DataType="vm:EnfermedadesViewModel"
+             Title="Biblioteca agrícola" BackgroundColor="{StaticResource AgroFondo}">
+    <Grid RowDefinitions="Auto,*" Padding="20,16,20,12" RowSpacing="12">
+        <VerticalStackLayout Spacing="10">
+            <Label Text="CONOCIMIENTO DEL CULTIVO" TextColor="#287553" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+            <Label Text="Enfermedades y estado sano" Style="{StaticResource TituloPagina}" />
+            <Border BackgroundColor="#163C2E" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="16">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="02" TextColor="White" FontSize="26" FontAttributes="Bold" />
+                        <Label Text="Enfermedades" TextColor="#D3E6D9" FontSize="12" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="01" TextColor="#E7B94D" FontSize="26" FontAttributes="Bold" />
+                        <Label Text="Estado sano" TextColor="#D3E6D9" FontSize="12" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource ContenedorCampo}">
+                <Entry x:Name="Busqueda" Placeholder="Buscar afección o parte" Style="{StaticResource CampoTexto}" TextChanged="CambiarFiltro" />
+            </Border>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Border Style="{StaticResource ContenedorCampo}">
+                    <Picker x:Name="FiltroTipo" Title="Tipo de afección" TextColor="#192E26" SelectedIndexChanged="CambiarFiltro">
+                        <Picker.Items><x:String>Todas</x:String><x:String>Enfermedades</x:String><x:String>Estado sano</x:String></Picker.Items>
+                    </Picker>
+                </Border>
+                <Button Grid.Column="1" Text="Limpiar" Style="{StaticResource BotonSecundario}" Clicked="LimpiarFiltros" />
+            </Grid>
+            <Label x:Name="Total" Style="{StaticResource TextoSecundario}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Afecciones}" SelectionMode="None">
+            <CollectionView.ItemsLayout><LinearItemsLayout Orientation="Vertical" ItemSpacing="12" /></CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="18" Spacing="8">
+                    <Label Text="Sin coincidencias" Style="{StaticResource TituloSeccion}" HorizontalTextAlignment="Center" />
+                    <Label Text="Prueba otra búsqueda o limpia los filtros." Style="{StaticResource TextoSecundario}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:AfeccionMuestra">
+                    <Border Style="{StaticResource Tarjeta}">
+                        <VerticalStackLayout Spacing="10">
+                            <Image Source="{Binding Imagen}" HeightRequest="128" Aspect="AspectFit" />
+                            <Label Text="Ilustración educativa · no fotografía real" Style="{StaticResource TextoSecundario}" FontSize="11" />
+                            <Label Text="{Binding Tipo}" TextColor="#806019" FontAttributes="Bold" FontSize="11" />
+                            <Label Text="{Binding Nombre}" Style="{StaticResource TituloSeccion}" />
+                            <Label Text="{Binding Parte}" TextColor="#287553" FontSize="13" />
+                            <Label Text="{Binding Descripcion}" Style="{StaticResource TextoSecundario}" />
+                            <Button Text="Consultar ficha" Style="{StaticResource BotonPrincipal}" CommandParameter="{Binding .}" Clicked="VerDetalle" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

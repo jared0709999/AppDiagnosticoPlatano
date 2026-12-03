@@ -1,0 +1,44 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgroDiagnosticoPlatano.Views.FormularioProductorPage"
+             Title="Nuevo productor" BackgroundColor="{StaticResource AgroFondo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,24" Spacing="16">
+            <Label Text="REGISTRO DE PRODUCTOR" TextColor="#287553" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+            <Label x:Name="Encabezado" Text="Datos generales" Style="{StaticResource TituloPagina}" />
+            <Border BackgroundColor="#163C2E" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Captura de información" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Los cambios se guardan en la base de datos." TextColor="#D3E6D9" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="01 / Información personal" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Nombre completo *" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource ContenedorCampo}">
+                        <Entry x:Name="Nombre" Placeholder="Escribe el nombre" Style="{StaticResource CampoTexto}" />
+                    </Border>
+                    <Label x:Name="ErrorNombre" Text="Escribe el nombre (máximo 100 caracteres)." TextColor="#B94343" FontSize="12" IsVisible="False" />
+                    <Label Text="Teléfono" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource ContenedorCampo}">
+                        <Entry x:Name="Telefono" Placeholder="10 dígitos" Keyboard="Telephone" Style="{StaticResource CampoTexto}" />
+                    </Border>
+                    <Label x:Name="ErrorTelefono" Text="Introduce 10 dígitos o deja el campo vacío." TextColor="#B94343" FontSize="12" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="02 / Ubicación" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Dirección" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource ContenedorCampo}">
+                        <Editor x:Name="Direccion" Placeholder="Escribe la dirección" PlaceholderColor="#65766C" TextColor="#192E26" BackgroundColor="Transparent" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="* Campo obligatorio." Style="{StaticResource TextoSecundario}" />
+            <Button Text="Guardar" Style="{StaticResource BotonPrincipal}" Clicked="Guardar" />
+            <Button Text="Cancelar" Style="{StaticResource BotonSecundario}" Clicked="Cancelar" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,148 @@
+# ==================================================
+# AGRODIAGNOSTICO PLATANO
+# Backend .NET 10 + MAUI .NET 11
+# SQL Server + Inteligencia Artificial ONNX
+# ==================================================
+
+# ARCHIVOS DE COMPILACION
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+out/
+
+# VISUAL STUDIO
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sln.ide
+
+# VISUAL STUDIO CODE
+.vscode/
+.history/
+
+# JETBRAINS RIDER
+.idea/
+*.sln.iml
+
+# NUGET
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+project.assets.json
+project.nuget.cache
+*.csproj.nuget.g.props
+*.csproj.nuget.g.targets
+
+# ANDROID Y MAUI
+.gradle/
+.android/
+local.properties
+*.apk
+*.aab
+*.dex
+*.keystore
+*.jks
+
+# IOS
+*.ipa
+*.xcarchive
+*.mobileprovision
+*.p12
+
+# CERTIFICADOS Y LLAVES PRIVADAS
+*.pfx
+*.key
+*.pem
+
+# CONFIGURACIONES PRIVADAS
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
+appsettings.*.local.json
+appsettings.*.secrets.json
+
+# SQL SERVER Y BASES DE DATOS LOCALES
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.bacpac
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# LOGS Y ARCHIVOS TEMPORALES
+[Ll]ogs/
+*.log
+*.tmp
+*.temp
+*.cache
+*.pid
+
+# PRUEBAS Y COBERTURA
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+
+# ARCHIVOS DEL SISTEMA OPERATIVO
+Thumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# ARCHIVOS COMPRIMIDOS
+*.zip
+*.rar
+*.7z
+
+# FOTOGRAFIAS Y EVIDENCIAS DE USUARIOS
+[Uu]ploads/
+[Ee]videncias/
+
+# DATASET DE INTELIGENCIA ARTIFICIAL
+AgroIA/dataset/
+
+# PYTHON Y GOOGLE COLAB
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# MODELOS INTERMEDIOS DE ENTRENAMIENTO
+*.pth
+*.pt
+*.ckpt
+
+# ==================================================
+# ARCHIVOS QUE DEBEN CONSERVARSE EN EL REPOSITORIO
+# ==================================================
+
+# Scripts SQL
+!*.sql
+
+# Archivos de proyectos y soluciones
+!*.csproj
+!*.sln
+!*.slnx
+!global.json
+
+# IMPORTANTE:
+# No excluir los archivos ONNX.
+# Conservar ModelosIA y su configuracion JSON.
+# Conservar archivos C#, XAML y recursos graficos.
+# Conservar el cuaderno de entrenamiento .ipynb.

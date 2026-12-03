@@ -1,0 +1,49 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgroDiagnosticoPlatano.Views.DetalleDiagnosticoPage"
+             Title="Detalle del diagnóstico" BackgroundColor="{StaticResource AgroFondo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,30" Spacing="16">
+            <Border BackgroundColor="#163C2E" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="FICHA DE CAMPO · DEMOSTRACIÓN" TextColor="#E7B94D" FontSize="11" FontAttributes="Bold" />
+                    <Label x:Name="Nombre" Text="Registro de ejemplo" TextColor="White" FontSize="26" FontAttributes="Bold" />
+                    <Label x:Name="Referencia" TextColor="#D3E6D9" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Evidencia fotográfica" Style="{StaticResource TituloSeccion}" />
+                    <Border BackgroundColor="#E8F1E8" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="24" MinimumHeightRequest="100">
+                        <Label Text="Sin fotografía real adjunta" TextColor="#287553" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="Los registros de muestra no contienen imágenes analizadas." Style="{StaticResource TextoSecundario}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Datos del cultivo" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Productor" Style="{StaticResource TextoSecundario}" />
+                    <Label Text="Pendiente de consulta JOIN" Style="{StaticResource EtiquetaCampo}" />
+                    <BoxView HeightRequest="1" Color="#DAE4DC" />
+                    <Label Text="Plantación" Style="{StaticResource TextoSecundario}" />
+                    <Label x:Name="Plantacion" Style="{StaticResource EtiquetaCampo}" />
+                    <Label Text="Parte afectada" Style="{StaticResource TextoSecundario}" />
+                    <Label x:Name="Parte" Style="{StaticResource EtiquetaCampo}" />
+                    <Label Text="Fecha de muestra" Style="{StaticResource TextoSecundario}" />
+                    <Label x:Name="Fecha" Style="{StaticResource EtiquetaCampo}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Análisis y resultados" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Estado y resultado registrado" Style="{StaticResource TextoSecundario}" />
+                    <Label x:Name="Sintomas" Style="{StaticResource EtiquetaCampo}" />
+                    <Label Text="Modelo CNN: no ejecutado" Style="{StaticResource TextoSecundario}" />
+                    <Label Text="Puntuación: no disponible" Style="{StaticResource TextoSecundario}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Volver al historial" Style="{StaticResource BotonPrincipal}" Clicked="Volver" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

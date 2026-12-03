@@ -1,0 +1,78 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgroDiagnosticoPlatano.ViewModels"
+             xmlns:model="clr-namespace:AgroDiagnosticoPlatano.Models"
+             x:Class="AgroDiagnosticoPlatano.Views.ConsultasPage"
+             x:DataType="vm:ConsultasViewModel"
+             Title="Consultas" BackgroundColor="{StaticResource AgroFondo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,24" Spacing="14">
+            <Label Text="INTELIGENCIA AGRÍCOLA" TextColor="#287553" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+            <Label Text="Panorama del cultivo" Style="{StaticResource TituloPagina}" />
+            <Label Text="Resumen de los registros de SQL Server." Style="{StaticResource TextoSecundario}" />
+            <Border BackgroundColor="#163C2E" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="20">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="SUPERFICIE TOTAL" TextColor="#E7B94D" FontSize="11" FontAttributes="Bold" />
+                    <Label Text="{Binding SuperficieTotal}" FontSize="32" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Hectáreas de los cultivos registrados" TextColor="#D3E6D9" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Border Style="{StaticResource Tarjeta}" Padding="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="01 / PRODUCTORES" FontSize="10" TextColor="#287553" FontAttributes="Bold" />
+                        <Label Text="{Binding TotalProductores}" FontSize="28" TextColor="#192E26" FontAttributes="Bold" />
+                        <Label Text="Registrados" Style="{StaticResource TextoSecundario}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Tarjeta}" Padding="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="02 / CULTIVOS" FontSize="10" TextColor="#287553" FontAttributes="Bold" />
+                        <Label Text="{Binding TotalPlantaciones}" FontSize="28" TextColor="#192E26" FontAttributes="Bold" />
+                        <Label Text="Plantaciones" Style="{StaticResource TextoSecundario}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Style="{StaticResource Tarjeta}" Padding="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="03 / HISTORIAL" FontSize="10" TextColor="#287553" FontAttributes="Bold" />
+                        <Label Text="{Binding TotalDiagnosticos}" FontSize="28" TextColor="#192E26" FontAttributes="Bold" />
+                        <Label Text="Diagnósticos registrados" Style="{StaticResource TextoSecundario}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tarjeta}" Padding="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="04 / RELACIONES" FontSize="10" TextColor="#287553" FontAttributes="Bold" />
+                        <Label Text="{Binding TotalAsociados}" FontSize="28" TextColor="#192E26" FontAttributes="Bold" />
+                        <Label Text="Productores asociados" Style="{StaticResource TextoSecundario}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Superficie por productor" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Cada barra representa su proporción de la superficie total." Style="{StaticResource TextoSecundario}" />
+                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Superficies}">
+                        <BindableLayout.EmptyView><Label Text="Sin productores registrados." Style="{StaticResource TextoSecundario}" /></BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="model:ResumenProductor">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Nombre}" Style="{StaticResource EtiquetaCampo}" />
+                                    <Label Text="{Binding SuperficieTexto}" Style="{StaticResource TextoSecundario}" />
+                                    <ProgressBar Progress="{Binding Proporcion}" ProgressColor="#287553" HeightRequest="9" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Consultas relacionadas" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Relaciones consultadas mediante JOIN de SQL Server." Style="{StaticResource TextoSecundario}" />
+                    <Button Text="Productores y plantaciones" Style="{StaticResource BotonPrincipal}" Clicked="VerPlantaciones" />
+                    <Button Text="Diagnósticos por plantación" Style="{StaticResource BotonSecundario}" Clicked="VerDiagnosticos" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

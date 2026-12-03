@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+secrets.json
+appsettings.Local.json
+*.pubxml.user

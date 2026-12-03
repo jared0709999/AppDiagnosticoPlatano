@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AgroDiagnosticoPlatano.ViewModels"
+    x:Class="AgroDiagnosticoPlatano.MainPage"
+    x:DataType="vm:InicioViewModel"
+    BackgroundColor="#F4F6F0"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout Spacing="0">
+
+            <!-- ENCABEZADO PRINCIPAL -->
+
+            <Border
+                BackgroundColor="#163C2E"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 0,0,28,28"
+                Padding="24,28,24,32">
+
+                <VerticalStackLayout Spacing="22">
+
+                    <!-- IDENTIDAD DE LA APLICACION -->
+
+                    <Grid
+                        ColumnDefinitions="48,*"
+                        ColumnSpacing="12">
+
+                        <Border
+                            BackgroundColor="#E7B94D"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            WidthRequest="48"
+                            HeightRequest="48">
+
+                            <Label
+                                Text="A"
+                                FontSize="28"
+                                FontAttributes="Bold"
+                                TextColor="#163C2E"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            Spacing="3">
+
+                            <Label
+                                Text="AgroDiagnóstico"
+                                FontSize="22"
+                                FontAttributes="Bold"
+                                TextColor="White" />
+
+                            <Label
+                                Text="Tecnología agrícola"
+                                FontSize="12"
+                                TextColor="#C3DDCE" />
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <!-- PRESENTACION -->
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="AGRICULTURA INTELIGENTE"
+                            FontSize="11"
+                            FontAttributes="Bold"
+                            TextColor="#E7B94D" />
+
+                        <Label
+                            Text="Cultivos más saludables."
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            TextColor="White" />
+
+                        <Label
+                            Text="Registra fotografías de hojas y síntomas para el análisis de sigatokas."
+                            FontSize="14"
+                            TextColor="#D3E6D9" />
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <VerticalStackLayout
+                Padding="20,22,20,20"
+                Spacing="20">
+
+                <!-- NUEVO DIAGNOSTICO -->
+
+                <Border
+                    BackgroundColor="#287553"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="16">
+
+                    <Border.GestureRecognizers>
+
+                        <TapGestureRecognizer
+                            Command="{Binding DiagnosticoCommand}" />
+
+                    </Border.GestureRecognizers>
+
+                    <Grid
+                        ColumnDefinitions="48,*,18"
+                        ColumnSpacing="12">
+
+                        <Border
+                            BackgroundColor="#438A69"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            WidthRequest="48"
+                            HeightRequest="48">
+
+                            <Label
+                                Text="+"
+                                FontSize="30"
+                                TextColor="White"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="4"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="Nuevo diagnóstico"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="White" />
+
+                            <Label
+                                Text="Analiza los daños de tu cultivo"
+                                FontSize="12"
+                                TextColor="#D7EBDF" />
+
+                        </VerticalStackLayout>
+
+                        <Label
+                            Grid.Column="2"
+                            Text="›"
+                            FontSize="28"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                </Border>
+
+                <!-- TITULO DE LOS MODULOS -->
+
+                <Label
+                    Text="Gestión del cultivo"
+                    Style="{StaticResource TituloSeccion}" />
+
+                <!-- MODULOS PRINCIPALES -->
+
+                <Grid
+                    RowDefinitions="Auto,Auto"
+                    ColumnDefinitions="*,*"
+                    RowSpacing="12"
+                    ColumnSpacing="12">
+
+                    <!-- HISTORIAL -->
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource Tarjeta}"
+                        StrokeShape="RoundRectangle 18"
+                        MinimumHeightRequest="145">
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer
+                                Command="{Binding HistorialCommand}" />
+
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Border
+                                BackgroundColor="#E8F1E8"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                HorizontalOptions="Start">
+
+                                <Label
+                                    Text="01"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#287553"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center" />
+
+                            </Border>
+
+                            <Label
+                                Text="Historial"
+                                Style="{StaticResource TituloTarjeta}" />
+
+                            <Label
+                                Text="Consulta tus diagnósticos realizados."
+                                Style="{StaticResource TextoSecundario}" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- ENFERMEDADES -->
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource Tarjeta}"
+                        StrokeShape="RoundRectangle 18"
+                        MinimumHeightRequest="145">
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer
+                                Command="{Binding EnfermedadesCommand}" />
+
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Border
+                                BackgroundColor="#F6EED8"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                HorizontalOptions="Start">
+
+                                <Label
+                                    Text="02"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#A47B26"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center" />
+
+                            </Border>
+
+                            <Label
+                                Text="Enfermedades"
+                                Style="{StaticResource TituloTarjeta}" />
+
+                            <Label
+                                Text="Conoce las sigatokas y el estado sano."
+                                Style="{StaticResource TextoSecundario}" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- PRODUCTORES -->
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource Tarjeta}"
+                        StrokeShape="RoundRectangle 18"
+                        MinimumHeightRequest="145">
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer
+                                Command="{Binding ProductoresCommand}" />
+
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Border
+                                BackgroundColor="#E4EEF1"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                HorizontalOptions="Start">
+
+                                <Label
+                                    Text="03"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#467789"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center" />
+
+                            </Border>
+
+                            <Label
+                                Text="Productores"
+                                Style="{StaticResource TituloTarjeta}" />
+
+                            <Label
+                                Text="Administra tus productores."
+                                Style="{StaticResource TextoSecundario}" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- PLANTACIONES -->
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource Tarjeta}"
+                        StrokeShape="RoundRectangle 18"
+                        MinimumHeightRequest="145">
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer
+                                Command="{Binding PlantacionesCommand}" />
+
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Border
+                                BackgroundColor="#E9F0DB"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                HorizontalOptions="Start">
+
+                                <Label
+                                    Text="04"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#6D9440"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center" />
+
+                            </Border>
+
+                            <Label
+                                Text="Plantaciones"
+                                Style="{StaticResource TituloTarjeta}" />
+
+                            <Label
+                                Text="Organiza y registra tus cultivos."
+                                Style="{StaticResource TextoSecundario}" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </Grid>
+
+                <!-- CONSULTAS Y REPORTES -->
+
+                <Border
+                    Style="{StaticResource Tarjeta}"
+                    StrokeShape="RoundRectangle 18">
+
+                    <Border.GestureRecognizers>
+
+                        <TapGestureRecognizer
+                            Command="{Binding ConsultasCommand}" />
+
+                    </Border.GestureRecognizers>
+
+                    <Grid
+                        ColumnDefinitions="42,*,18"
+                        ColumnSpacing="12">
+
+                        <Border
+                            BackgroundColor="#E8F1E8"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            WidthRequest="42"
+                            HeightRequest="42">
+
+                            <Label
+                                Text="05"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#287553"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="4"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="Consultas y reportes"
+                                Style="{StaticResource TituloTarjeta}" />
+
+                            <Label
+                                Text="Información relacionada de tus cultivos."
+                                Style="{StaticResource TextoSecundario}" />
+
+                        </VerticalStackLayout>
+
+                        <Label
+                            Grid.Column="2"
+                            Text="›"
+                            FontSize="26"
+                            TextColor="#287553"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                </Border>
+
+                <Button Text="Información"
+                        Command="{Binding ConfiguracionCommand}"
+                        Style="{StaticResource BotonSecundario}" />
+
+                <!-- PIE DE PAGINA -->
+
+                <VerticalStackLayout
+                    Margin="0,8,0,12"
+                    Spacing="4">
+
+                    <Label
+                        Text="AGRODIAGNÓSTICO"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        TextColor="#65766C"
+                        HorizontalOptions="Center" />
+
+                    <Label
+                        Text="Sistema de diagnóstico del plátano"
+                        FontSize="11"
+                        TextColor="#65766C"
+                        HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,49 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgroDiagnosticoPlatano.Views.FormularioPlantacionPage"
+             Title="Nueva plantación" BackgroundColor="{StaticResource AgroFondo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,24" Spacing="16">
+            <Label Text="REGISTRO DE CULTIVOS" TextColor="#287553" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+            <Label x:Name="Encabezado" Text="Datos de la plantación" Style="{StaticResource TituloPagina}" />
+            <Border BackgroundColor="#163C2E" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Captura de información" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Los cambios se guardan en SQL Server." TextColor="#D3E6D9" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="01 / Productor asociado" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Productor *" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource ContenedorCampo}">
+                        <Picker x:Name="Productor" Title="Seleccionar productor" TextColor="#192E26" />
+                    </Border>
+                    <Label x:Name="ErrorProductor" Text="Selecciona un productor registrado." TextColor="#B94343" FontSize="12" IsVisible="False" />
+                    <Label x:Name="SinProductores" Text="No hay productores. Registra uno desde el módulo Productores." Style="{StaticResource TextoSecundario}" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="02 / Información del cultivo" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Ubicación *" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource ContenedorCampo}">
+                        <Entry x:Name="Ubicacion" Placeholder="Escribe la ubicación" Style="{StaticResource CampoTexto}" />
+                    </Border>
+                    <Label x:Name="ErrorUbicacion" Text="Escribe la ubicación (máximo 150 caracteres)." TextColor="#B94343" FontSize="12" IsVisible="False" />
+                    <Label Text="Superficie (ha, unidad provisional) *" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource ContenedorCampo}">
+                        <Entry x:Name="Superficie" Placeholder="Ej. 2.5" Keyboard="Numeric" Style="{StaticResource CampoTexto}" />
+                    </Border>
+                    <Label x:Name="ErrorSuperficie" Text="Superficie positiva, hasta dos decimales y sin separadores de miles." TextColor="#B94343" FontSize="12" IsVisible="False" />
+                    <Label Text="Fecha de registro" Style="{StaticResource EtiquetaCampo}" />
+                    <Label x:Name="Fecha" Style="{StaticResource TituloTarjeta}" />
+                    <Label Text="Se asigna automáticamente al crear el registro." Style="{StaticResource TextoSecundario}" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="* Campos obligatorios." Style="{StaticResource TextoSecundario}" />
+            <Button x:Name="BotonGuardar" Text="Guardar" Style="{StaticResource BotonPrincipal}" Clicked="Guardar" />
+            <Button Text="Cancelar" Style="{StaticResource BotonSecundario}" Clicked="Cancelar" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

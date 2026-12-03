@@ -1,0 +1,27 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgroDiagnosticoPlatano.Views.ConfiguracionPage"
+             Title="Información" BackgroundColor="{StaticResource AgroFondo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,24" Spacing="14">
+            <Label Text="ACERCA DE LA APP" TextColor="#287553" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+            <Label Text="Información general" Style="{StaticResource TituloPagina}" />
+            <Border BackgroundColor="#163C2E" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Image Source="agro_identidad.png" WidthRequest="88" HeightRequest="88" HorizontalOptions="Center" Aspect="AspectFit" />
+                    <Label Text="AgroDiagnóstico Plátano" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="Center" />
+                    <Label Text="Sistema de diagnóstico del plátano" TextColor="#E7B94D" FontSize="13" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Información" Style="{StaticResource TituloSeccion}" />
+                    <Button Text="Acerca de la aplicación" Style="{StaticResource BotonSecundario}" Clicked="AcercaDe" />
+                    <Button Text="Guía de uso" Style="{StaticResource BotonSecundario}" Clicked="Guia" />
+                    <Button Text="Privacidad de la información" Style="{StaticResource BotonSecundario}" Clicked="Privacidad" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Volver al inicio" Style="{StaticResource BotonPrincipal}" Clicked="Volver" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

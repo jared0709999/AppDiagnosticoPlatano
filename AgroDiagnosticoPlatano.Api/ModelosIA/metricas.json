@@ -1,0 +1,63 @@
+{
+  "accuracy": 0.9072164948453608,
+  "precision_macro": 0.879059829059829,
+  "recall_macro": 0.8754960317460317,
+  "f1_macro": 0.8765718136342597,
+  "coverage": 0.9175257731958762,
+  "accepted_accuracy": 0.9550561797752809,
+  "test_images": 194,
+  "test_groups": 116,
+  "per_class": {
+    "sana": {
+      "precision": 1.0,
+      "recall": 0.9895833333333334,
+      "f1-score": 0.9947643979057592,
+      "support": 96.0
+    },
+    "sigatoka_negra": {
+      "precision": 0.8166666666666667,
+      "recall": 0.875,
+      "f1-score": 0.8448275862068966,
+      "support": 56.0
+    },
+    "sigatoka_amarilla": {
+      "precision": 0.8205128205128205,
+      "recall": 0.7619047619047619,
+      "f1-score": 0.7901234567901234,
+      "support": 42.0
+    },
+    "accuracy": 0.9072164948453608,
+    "macro avg": {
+      "precision": 0.879059829059829,
+      "recall": 0.8754960317460317,
+      "f1-score": 0.8765718136342597,
+      "support": 194.0
+    },
+    "weighted avg": {
+      "precision": 0.9082209886333598,
+      "recall": 0.9072164948453608,
+      "f1-score": 0.9071799598542489,
+      "support": 194.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      95,
+      1,
+      0
+    ],
+    [
+      0,
+      49,
+      7
+    ],
+    [
+      0,
+      10,
+      32
+    ]
+  ],
+  "external_validation": "pending",
+  "onnx_parity_max_absolute_error": 7.152557373046875e-07,
+  "onnx_parity_samples": 9
+}
